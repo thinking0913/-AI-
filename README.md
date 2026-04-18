@@ -1,11 +1,48 @@
-<div align="center">
+# GroundedSense AI - 扎根理论智能分发系统
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+GroundedSense AI 是一款基于 React 和 Google Gemini 1.5 Pro 的专业质性研究辅助工具。它将传统的**扎根理论（Grounded Theory）**分析方法与最前沿的 AI 技术结合，帮助研究者从复杂的海量文本材料中快速构建科学的编码体系。
 
-  <h1>Built with AI Studio</h2>
+## 🌟 核心功能
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+### 1. 多项目文档管理
+- 支持创建独立的研究项目。
+- 文本材料上传与集中管理，支持多文档并行分析。
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+### 2. AI 自动三级编码系统
+- **开放式编码 (Open Coding)**：AI 自动扫描文本，识别关键行为、现象并打上原始标签（Level 1）。
+- **轴心编码 (Axial Coding)**：智能聚类相似编码，形成具有逻辑关联的类别（Level 2）。
+- **选择式编码 (Selective Coding)**：从范畴中升华核心主题，确立研究的灵魂（Level 3）。
 
-</div>
+### 3. 可视化编码谱系树 (Tree Visualization)
+- **无限画布**：支持平移、缩放（Zoom In/Out）以及位置重置。
+- **层级穿透**：清晰展示“主题-范畴-编码”的隶属关系。
+- **实时编辑**：可视化界面可直接手动修正、删除或重命名任意节点。
+
+### 4. 原文关联与高亮
+- 点击编码即可直接溯源至原文位置，确保分析过程“有迹可循”。
+- 支持手动高亮选区，触发 AI 实时编码建议。
+
+### 5. 理论合成与导出
+- **理论合成**：基于编码图谱，AI 自动生成扎根理论研究结论。
+- **专业导出**：支持导出为 Word 完整报告、Excel 三级编码对照表，极大提升办公效率。
+
+## 🛠️ 技术栈与实现
+
+- **核心架构**: React 18 (Vite) + TypeScript
+- **样式方案**: Tailwind CSS (含紧凑模式定制)
+- **状态管理**: Zustand
+- **动画/交互**: motion (Framer Motion) + Lucide Icons
+- **AI 交互**: @google/genai (基于 Gemini 1.5 Pro)
+
+## 🚀 启动与配置
+
+由于本项目依赖 Google Gemini API，开发者在本地运行时需要：
+
+1. 克隆代码库。
+2. 在根目录创建 `.env` 文件，并配置 `GEMINI_API_KEY`。
+3. 执行 `npm install`。
+4. 执行 `npm run dev` 启动。
+
+## 📖 关于扎根理论
+
+扎根理论是一种定性研究方法，它主张在实证资料的基础上建立理论。本工具严格遵循其“逐级抽象”的原则，确保从数据到理论的路径严密且科学。
