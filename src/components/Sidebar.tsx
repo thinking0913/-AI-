@@ -3,9 +3,6 @@ import { useStore } from '../store/useStore';
 import mammoth from 'mammoth';
 import * as pdfjsLib from 'pdfjs-dist';
 
-// Set up PDF.js worker using a standard CDN URL compatible with the version
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.js`;
-
 import { 
   FolderPlus, 
   FilePlus, 
@@ -16,7 +13,8 @@ import {
   FileText,
   PanelLeftClose,
   PanelLeftOpen,
-  Settings
+  Settings,
+  Zap
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 
@@ -35,12 +33,24 @@ export const Sidebar = () => {
     zenMode,
     view,
     setView,
-    setShowSettings
+    setShowSettings,
+    loadDemoData
   } = useStore();
 
   const [collapsed, setCollapsed] = useState(false);
   const [newProjectName, setNewProjectName] = useState('');
   const [showAddProject, setShowAddProject] = useState(false);
+
+  React.useEffect(() => {
+    // Only set worker if it fails to load or need setup, avoids top-level blocking
+    try {
+      if (!pdfjsLib.GlobalWorkerOptions.workerSrc) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.js`;
+      }
+    } catch (e) {
+      console.warn("PDF Worker setup failed:", e);
+    }
+  }, []);
 
   if (zenMode) return null;
 
@@ -137,12 +147,36 @@ export const Sidebar = () => {
             <div className="px-3 py-2 text-[10px] uppercase font-bold text-text-secondary tracking-wider">
               我的研究项目
             </div>
+            {projects.length === 0 && (
+              <div className="mx-2 my-4 p-3 bg-accent-sleek/5 rounded-lg border border-accent-sleek/10">
+                <p className="text-[11px] text-text-secondary leading-relaxed mb-3">
+                  欢迎使用！您可以创建一个新项目，或者先加载演示数据快速预览。
+                </p>
+                <button 
+                  onClick={loadDemoData}
+                  className="w-full flex items-center justify-center gap-2 px-3 py-2 text-[11px] font-bold bg-accent-sleek text-white rounded-md hover:bg-zinc-800 transition-colors"
+                >
+                  <Zap size={14} className="fill-white" /> 一键加载演示数据
+                </button>
+              </div>
+            )}
+            
             <button 
               onClick={() => setShowAddProject(!showAddProject)}
               className="w-full flex items-center gap-2 px-3 py-2 text-sm text-text-primary hover:bg-black/5 rounded-md text-left transition-colors"
             >
               <FolderPlus size={16} className="text-text-secondary" /> 新建项目
             </button>
+
+            {projects.length > 0 && (
+              <button 
+                onClick={loadDemoData}
+                className="w-full flex items-center gap-2 px-3 py-2 text-[11px] font-bold text-accent-sleek hover:bg-accent-sleek/5 rounded-md text-left transition-colors group"
+              >
+                <Zap size={14} className="fill-accent-sleek group-hover:animate-pulse" /> 
+                <span>加载演示数据 (无需联网)</span>
+              </button>
+            )}
             
             {showAddProject && (
               <form onSubmit={handleCreateProject} className="px-3 py-1">

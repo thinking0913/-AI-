@@ -5,9 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Google AI Studio App</title>
   </head>
-  <body>
-    <div id="root"></div>
+  <body class="bg-white">
+    <div id="root">
+      <div id="boot-loader" style="height: 100vh; display: flex; align-items: center; justify-content: center; font-family: system-ui, -apple-system, sans-serif;">
+        <div style="text-align: center; color: #666;">
+          <h2 style="margin-bottom: 10px; color: #1a1a1a;">扎根理论 AI 加载中...</h2>
+          <p style="font-size: 14px;">首次加载或网络受限时可能排队较久</p>
+          <div style="margin-top: 20px; animation: pulse 2s infinite;">◈</div>
+          <style>
+            @keyframes pulse {
+              0% { opacity: 0.4; transform: scale(0.9); }
+              50% { opacity: 1; transform: scale(1.1); }
+              100% { opacity: 0.4; transform: scale(0.9); }
+            }
+          </style>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Fallback for process.env
+      window.process = window.process || { env: {} };
+    </script>
   </body>
 </html>
 
